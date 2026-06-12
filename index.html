@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Random Int API Test</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+    }
+
+    button {
+      padding: 8px 12px;
+      font-size: 14px;
+    }
+
+    #result {
+      margin-top: 16px;
+      font-size: 18px;
+    }
+
+    #error {
+      margin-top: 8px;
+      color: #b00020;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Random Int API Test</h1>
+  <p>Запрос к <code>/api/random-int</code> через фронт на порту 8080.</p>
+  <button id="fetch-btn">Получить число</button>
+  <div id="result">Значение: —</div>
+  <div id="error"></div>
+
+  <script>
+    const button = document.getElementById("fetch-btn");
+    const result = document.getElementById("result");
+    const error = document.getElementById("error");
+
+    async function fetchRandomInt() {
+      error.textContent = "";
+      try {
+        const response = await fetch("/api/random-int");
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+        const data = await response.json();
+        result.textContent = `Значение: ${data.value}`;
+      } catch (err) {
+        error.textContent = `Ошибка: ${err.message}`;
+      }
+    }
+
+    button.addEventListener("click", fetchRandomInt);
+  </script>
+</body>
+
+</html>
